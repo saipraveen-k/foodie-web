@@ -1,5 +1,7 @@
 # FoodieWeb Backend Setup & Run Instructions
 
+![Demo](docs/demo.gif)
+
 ## 🚀 Complete Backend Setup Guide
 
 ### 📋 Prerequisites
