@@ -1,8 +1,30 @@
-# FoodieWeb Backend Setup & Run Instructions
+# FoodieWeb — Food Ordering with Group Orders
 
 ![Demo](docs/demo.gif)
 
-## 🚀 Complete Backend Setup Guide
+FoodieWeb is a full-stack food-ordering website. Customers browse the menu, fill a cart, check out and track their orders. Friends can also build one **group order** together, with live updates as each person adds food.
+
+## Features
+
+| Page | What it does |
+|---|---|
+| **Home / Menu** | Browse dishes by category and add them to the cart |
+| **Cart and Checkout** | Review items, adjust quantities and place an order |
+| **Orders** | Order history and status |
+| **Group Order** | Create or join a group with a code; members add items to one shared order, synced live with Socket.io |
+| **Complaints** | Raise and track complaints about an order |
+| **Admin** | Manage the menu, orders and complaints |
+
+Group access is checked on the server: every group operation verifies membership, and non-members get `403 Forbidden`. See [GROUP_ORDER_IMPLEMENTATION.md](GROUP_ORDER_IMPLEMENTATION.md) for the design.
+
+## Tech stack
+
+- **Frontend:** React, Vite, Tailwind CSS, Socket.io client (`client/`)
+- **Backend:** Node.js, Express, MongoDB with Mongoose, JWT auth, Socket.io (`backend/`)
+
+## Setup
+
+### Backend setup guide
 
 ### 📋 Prerequisites
 - Node.js (v14 or higher)
