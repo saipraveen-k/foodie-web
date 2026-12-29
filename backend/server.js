@@ -13,6 +13,8 @@ const orderRoutes = require("./routes/orderRoutes");
 const complaintRoutes = require("./routes/complaintRoutes");
 const groupRoutes = require("./routes/groupRoutes");
 
+const Group = require("./models/Group");
+
 // Import middleware
 const { verifyToken, verifyAdmin } = require("./middleware/authMiddleware");
 
@@ -63,7 +65,9 @@ io.on("connection", (socket) => {
   console.log(`🔌 User connected: ${socket.user.id}`);
 
   // Join a group room
-  socket.on("join-group", (groupCode) => {
+  socket.on("join-group", async (groupCode) => {
+    const group = await Group.findOne({ groupCode: String(groupCode) }).catch(() => null);
+    if (!group || !group.isMember(socket.user.id)) return;
     socket.join(`group:${groupCode}`);
     console.log(`User ${socket.user.id} joined group room: ${groupCode}`);
     

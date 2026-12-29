@@ -105,7 +105,7 @@ npm start
 
 ### Admin Account:
 - **Email**: `admin@foodieweb.com`
-- **Password**: `admin123`
+- **Password**: the `ADMIN_PASSWORD` you set in `backend/.env`
 
 ### Test User Accounts:
 - **Email**: `john@example.com`
@@ -181,16 +181,15 @@ curl http://localhost:5000
 
 ### 2. **Register Admin**
 ```bash
-curl -X POST http://localhost:5000/api/auth/register \
-  -H "Content-Type: application/json" \
-  -d '{"name":"Admin","email":"admin@foodieweb.com","password":"admin123","role":"admin"}'
+# Set ADMIN_PASSWORD in backend/.env first
+node backend/createAdminUser.js
 ```
 
 ### 3. **Login & Get Token**
 ```bash
 curl -X POST http://localhost:5000/api/auth/login \
   -H "Content-Type: application/json" \
-  -d '{"email":"admin@foodieweb.com","password":"admin123"}'
+  -d '{"email":"admin@foodieweb.com","password":"YOUR_ADMIN_PASSWORD"}'
 ```
 
 ### 4. **Test Protected Route**

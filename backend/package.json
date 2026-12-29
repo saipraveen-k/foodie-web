@@ -8,7 +8,8 @@
     "start": "node server.js",
     "seed": "node seedDatabase.js",
     "create-admin": "node createAdminUser.js",
-    "fix-passwords": "node fixPasswords.js"
+    "fix-passwords": "node fixPasswords.js",
+    "test": "node --test"
   },
   "author": "",
   "license": "ISC",

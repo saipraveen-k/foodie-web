@@ -115,17 +115,6 @@ router.post("/add", verifyToken, verifyAdmin, async (req, res) => {
   }
 });
 
-// 🔹 Bulk Add Foods (Temporary)
-router.post("/bulk-add", async (req, res) => {
-  try {
-    const foods = await Food.insertMany(req.body);
-    res.status(201).json({ message: "Foods added successfully", foods });
-  } catch (error) {
-    res.status(500).json({ message: "Server error", error });
-  }
-});
-
-// 🔹 Bulk Add Foods (Admin Only)
 router.post("/bulk-add-admin", verifyToken, verifyAdmin, async (req, res) => {
   try {
     const foods = req.body;
