@@ -1,13 +1,18 @@
 const mongoose = require("mongoose");
 require("dotenv").config();
 
+if (!process.env.ADMIN_PASSWORD) {
+  console.error("Set ADMIN_PASSWORD in backend/.env first.");
+  process.exit(1);
+}
+
 // Sample data for testing MongoDB Compass
 const sampleData = {
   users: [
     {
       name: "Admin User",
       email: "admin@foodieweb.com",
-      password: "admin123",
+      password: process.env.ADMIN_PASSWORD,
       role: "admin"
     },
     {

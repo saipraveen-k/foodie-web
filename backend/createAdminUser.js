@@ -4,9 +4,8 @@
  * This script creates an admin user with properly hashed password.
  * Run with: node backend/createAdminUser.js
  * 
- * Default credentials:
- * - Email: admin@foodieweb.com
- * - Password: admin123
+ * Set ADMIN_PASSWORD (12 characters or more) in backend/.env first.
+ * ADMIN_EMAIL is optional and defaults to admin@foodieweb.com.
  */
 
 const mongoose = require('mongoose');
@@ -21,8 +20,11 @@ async function createAdminUser() {
 
     const User = require('./models/User');
     
-    const adminEmail = 'admin@foodieweb.com';
-    const adminPassword = 'admin123';
+    const adminEmail = (process.env.ADMIN_EMAIL || 'admin@foodieweb.com').toLowerCase();
+    const adminPassword = process.env.ADMIN_PASSWORD;
+    if (!adminPassword || adminPassword.length < 12) {
+      throw new Error('Set ADMIN_PASSWORD to 12 characters or more in backend/.env');
+    }
     
     // Check if admin already exists
     const existingAdmin = await User.findOne({ email: adminEmail });
@@ -62,8 +64,8 @@ async function createAdminUser() {
       
       if (isHashed) {
         console.log('✅ You can now login with:');
-        console.log('   Email: admin@foodieweb.com');
-        console.log('   Password: admin123');
+        console.log('   Email:', adminEmail);
+        console.log('   Password: the ADMIN_PASSWORD you set');
       }
     }
     

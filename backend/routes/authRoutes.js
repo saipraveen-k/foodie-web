@@ -7,7 +7,7 @@ const router = express.Router();
 // ================= REGISTER =================
 router.post("/register", async (req, res) => {
   try {
-    const { name, email, password, role = "user" } = req.body;
+    const { name, email, password } = req.body;
 
     // Validation
     if (!name || !email || !password) {
@@ -34,7 +34,7 @@ router.post("/register", async (req, res) => {
       name: name.trim(),
       email: email.toLowerCase().trim(),
       password,
-      role
+      role: "user" // Admins are made with createAdminUser.js, never by signing up.
     });
 
     await newUser.save();
@@ -100,7 +100,6 @@ router.post("/login", async (req, res) => {
     console.log("✅ User found:", { 
       id: user._id, 
       email: user.email, 
-      passwordHashStarts: user.password.substring(0, 7),
       role: user.role 
     });
 

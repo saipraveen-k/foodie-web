@@ -77,7 +77,7 @@ npm start
 
 ### Admin Account:
 - **Email**: `admin@foodieweb.com`
-- **Password**: `admin123`
+- **Password**: the `ADMIN_PASSWORD` you set in `backend/.env`
 
 ### Test Users:
 - **Email**: `john@example.com` → **Password**: `user123`
@@ -98,7 +98,7 @@ curl http://localhost:5000
 ```bash
 curl -X POST http://localhost:5000/api/auth/login \
   -H "Content-Type: application/json" \
-  -d '{"email":"admin@foodieweb.com","password":"admin123"}'
+  -d '{"email":"admin@foodieweb.com","password":"YOUR_ADMIN_PASSWORD"}'
 ```
 
 ### Get Foods (No Auth Required):
