@@ -417,7 +417,7 @@ function GroupOrder() {
               </div>
               <div className="flex justify-between">
                 <span className="text-gray-600">Total Price:</span>
-                <span className="font-semibold text-gold">${totalPrice.toFixed(2)}</span>
+                <span className="font-semibold text-gold">₹{totalPrice.toFixed(2)}</span>
               </div>
             </div>
 
@@ -485,9 +485,9 @@ function GroupOrder() {
                       <td className="py-3 px-4 text-midnight">{item.name}</td>
                       <td className="py-3 px-4 text-gray-600">{item.addedByName}</td>
                       <td className="py-3 px-4 text-center">{item.quantity}</td>
-                      <td className="py-3 px-4 text-right text-gray-600">${item.price.toFixed(2)}</td>
+                      <td className="py-3 px-4 text-right text-gray-600">₹{item.price.toFixed(2)}</td>
                       <td className="py-3 px-4 text-right font-semibold text-midnight">
-                        ${(item.price * item.quantity).toFixed(2)}
+                        ₹{(item.price * item.quantity).toFixed(2)}
                       </td>
                       {group.status === 'open' && (
                         <td className="py-3 px-4 text-right">

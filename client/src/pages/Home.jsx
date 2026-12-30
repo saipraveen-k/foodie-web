@@ -1,92 +1,61 @@
-import { useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
+
+const PHOTO = "https://images.unsplash.com/photo-1600891964599-f61ba0e24092?auto=format&fit=crop&q=75";
+
+const features = [
+  {
+    title: "Pick by numbers",
+    text: "Filter the menu by calories, protein and diet. Every dish shows what's in it.",
+  },
+  {
+    title: "Order as a group",
+    text: "Start a group, let friends add their own dishes, and watch one shared total.",
+  },
+  {
+    title: "Get problems fixed",
+    text: "Something wrong with an order? Send a complaint and follow its status.",
+  },
+];
 
 function Home() {
-  const navigate = useNavigate();
-
   return (
-    <div className="bg-cream min-h-screen">
-
-      {/* HERO SECTION */}
-      <section className="max-w-6xl mx-auto px-10 py-24 flex items-center justify-between gap-16">
-
-        {/* Left Content */}
-        <div className="w-1/2 space-y-8">
-          <h1 className="text-6xl font-heading text-midnight leading-tight">
-            Healthy Choices.
-            <br />
-            <span className="text-gold">Delicious Taste.</span>
-          </h1>
-
-          <p className="text-lg text-midnight opacity-75 leading-relaxed">
-            Discover meals tailored to your health goals. 
-            Smart filtering, calorie tracking, and seamless group ordering — all in one place.
+    <main className="min-h-screen bg-cream text-midnight">
+      <section className="mx-auto grid max-w-6xl items-center gap-10 px-6 py-12 md:grid-cols-2 md:gap-16 md:px-10 md:py-20">
+        <div>
+          <h1 className="font-heading text-5xl leading-[1.1] lg:text-6xl">Eat well. Know what's in it.</h1>
+          <p className="mt-6 max-w-md text-lg leading-relaxed">
+            Choose meals by calories, protein and diet, for yourself or with friends in one order.
           </p>
-
-          <button
-            onClick={() => navigate("/menu")}
-            className="bg-gold text-midnight px-8 py-3 rounded-lg font-semibold hover:opacity-90 transition"
+          <Link
+            to="/menu"
+            className="mt-8 inline-block rounded-lg bg-midnight px-8 py-3 font-semibold text-cream transition hover:bg-gold hover:text-midnight focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-gold"
           >
-            Explore Menu
-          </button>
+            See the menu
+          </Link>
         </div>
 
-        {/* Right Image */}
-        <div className="w-1/2">
-          <img
-            src="https://images.unsplash.com/photo-1600891964599-f61ba0e24092"
-            alt="Food"
-            className="w-full rounded-2xl shadow-xl"
-          />
-        </div>
-
+        <img
+          src={`${PHOTO}&w=1200&h=1000`}
+          srcSet={`${PHOTO}&w=600&h=500 600w, ${PHOTO}&w=1200&h=1000 1200w`}
+          sizes="(min-width: 768px) 50vw, 100vw"
+          width="1200"
+          height="1000"
+          alt="A table with a grilled chicken salad, wings, and chips with a dip"
+          className="h-auto w-full rounded-2xl"
+        />
       </section>
 
-      {/* GOLD DIVIDER */}
-      <div className="max-w-6xl mx-auto px-10">
-        <div className="h-1 w-24 bg-gold mb-16"></div>
-      </div>
-
-      {/* WHY CHOOSE US */}
-      <section className="max-w-6xl mx-auto px-10 pb-20">
-
-        <h2 className="text-4xl font-heading text-midnight mb-12">
-          Why Choose <span className="text-gold">FoodieWeb</span>
-        </h2>
-
-        <div className="grid grid-cols-3 gap-10">
-
-          <div className="bg-white p-8 rounded-2xl shadow-md hover:shadow-xl transition">
-            <h3 className="text-xl font-heading text-midnight mb-4">
-              Health-Based Filtering
-            </h3>
-            <p className="text-midnight opacity-70 leading-relaxed">
-              Filter meals based on calories, protein levels, and diet preferences to match your goals.
-            </p>
-          </div>
-
-          <div className="bg-white p-8 rounded-2xl shadow-md hover:shadow-xl transition">
-            <h3 className="text-xl font-heading text-midnight mb-4">
-              Group Ordering
-            </h3>
-            <p className="text-midnight opacity-70 leading-relaxed">
-              Order together with friends and split bills effortlessly in just a few clicks.
-            </p>
-          </div>
-
-          <div className="bg-white p-8 rounded-2xl shadow-md hover:shadow-xl transition">
-            <h3 className="text-xl font-heading text-midnight mb-4">
-              Complaint Tracking
-            </h3>
-            <p className="text-midnight opacity-70 leading-relaxed">
-              Raise issues and track their resolution status transparently and efficiently.
-            </p>
-          </div>
-
+      <section className="bg-midnight text-cream">
+        <div className="mx-auto grid max-w-6xl gap-10 px-6 py-14 md:grid-cols-3 md:gap-12 md:px-10 md:py-20">
+          {features.map(({ title, text }) => (
+            <div key={title}>
+              <h2 className="font-heading text-2xl text-gold">{title}</h2>
+              <p className="mt-3 max-w-sm leading-relaxed">{text}</p>
+            </div>
+          ))}
         </div>
-
       </section>
-
-    </div>
+    </main>
   );
 }
 
