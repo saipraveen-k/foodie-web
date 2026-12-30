@@ -34,7 +34,7 @@ const cartSchema = new mongoose.Schema({
 });
 
 // Calculate total amount automatically
-cartSchema.pre("save", async function(next) {
+cartSchema.pre("save", async function() {
   try {
     if (this.isModified("items")) {
       const Food = mongoose.model("Food");
@@ -49,9 +49,8 @@ cartSchema.pre("save", async function(next) {
       
       this.totalAmount = total;
     }
-    next();
   } catch (error) {
-    next(error);
+    throw error;
   }
 });
 
